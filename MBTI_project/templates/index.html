@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>AI MBTI Personality Analyzer</title>
+
+<style>
+
+body{
+font-family:Segoe UI;
+margin:0;
+background:#0f172a;
+color:white;
+}
+
+/* Header */
+
+.header{
+background:#020617;
+padding:20px;
+text-align:center;
+font-size:28px;
+font-weight:bold;
+letter-spacing:2px;
+}
+
+/* Main Layout */
+
+.main{
+display:flex;
+justify-content:center;
+margin-top:50px;
+gap:40px;
+}
+
+/* Left Panel */
+
+.inputBox{
+background:#1e293b;
+padding:30px;
+width:450px;
+border-radius:15px;
+box-shadow:0px 0px 20px black;
+}
+
+textarea{
+width:100%;
+height:150px;
+border-radius:10px;
+border:none;
+padding:10px;
+font-size:16px;
+}
+
+/* Button */
+
+button{
+margin-top:20px;
+width:100%;
+padding:12px;
+background:#38bdf8;
+border:none;
+border-radius:10px;
+font-size:18px;
+color:white;
+cursor:pointer;
+}
+
+button:hover{
+background:#0ea5e9;
+}
+
+/* Result Box */
+
+.resultBox{
+background:#1e293b;
+padding:30px;
+width:400px;
+border-radius:15px;
+box-shadow:0px 0px 20px black;
+}
+
+/* Result Styles */
+
+.resultTitle{
+font-size:22px;
+margin-bottom:10px;
+}
+
+.type{
+font-size:45px;
+color:#38bdf8;
+font-weight:bold;
+text-align:center;
+}
+
+.full{
+margin-top:10px;
+font-size:18px;
+color:#cbd5f5;
+text-align:center;
+}
+
+.desc{
+margin-top:15px;
+line-height:1.6;
+}
+
+/* Extra Sections */
+
+.sectionTitle{
+margin-top:20px;
+font-size:18px;
+color:#38bdf8;
+}
+
+.sectionBox{
+background:#020617;
+padding:10px;
+border-radius:10px;
+margin-top:5px;
+}
+
+/* Footer */
+
+.footer{
+text-align:center;
+margin-top:40px;
+color:gray;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="header">
+AI Personality Analyzer
+</div>
+
+
+<div class="main">
+
+
+<div class="inputBox">
+
+<h2>Enter Your Text</h2>
+
+<form action="/predict" method="post">
+
+<textarea name="text">{{user_text}}</textarea>
+
+<button type="submit">
+Analyze Personality
+</button>
+
+</form>
+
+</div>
+
+
+
+{% if result %}
+
+<div class="resultBox">
+
+<div class="resultTitle">
+Prediction Result
+</div>
+
+
+<div class="type">
+{{result}} 🧠
+</div>
+
+
+<div class="full">
+{{full}}
+</div>
+
+
+<div class="desc">
+{{desc}}
+</div>
+
+
+<div class="sectionTitle">
+💪 Strengths
+</div>
+
+<div class="sectionBox">
+{{strengths}}
+</div>
+
+
+<div class="sectionTitle">
+⚠ Weaknesses
+</div>
+
+<div class="sectionBox">
+{{weakness}}
+</div>
+
+
+<div class="sectionTitle">
+💼 Suitable Careers
+</div>
+
+<div class="sectionBox">
+{{career}}
+</div>
+
+
+</div>
+
+{% endif %}
+
+
+
+</div>
+
+
+<div class="footer">
+AI Based MBTI Prediction System | Final Year Project
+</div>
+
+
+</body>
+
+</html>
